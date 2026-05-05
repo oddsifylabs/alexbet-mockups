@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Guard | Secure Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            300: '#6ee7b7',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    animation: {
+                        'scan': 'scan 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'fade-in': 'fadeIn 0.4s ease-out',
+                    },
+                    keyframes: {
+                        scan: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.7' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+        }
+        .security-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(10px);
+        }
+        .security-card:hover {
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        .vault-door {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #334155;
+        }
+        .vault-locked {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid #475569;
+        }
+        .vault-unlocked {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            border: 2px solid #10b981;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+        }
+        .data-grid {
+            background-image: 
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="text-slate-200">
+    <!-- Top Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <span class="font-semibold text-lg tracking-tight">Legacy Guard</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2 text-sm">
+                    <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+                    <span class="text-emerald-400 font-medium">Secure</span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <button class="text-sm text-slate-400 hover:text-white transition-colors">Vault</button>
+                <button class="text-sm text-slate-400 hover:text-white transition-colors">Contacts</button>
+                <button class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center hover:bg-slate-700 transition-colors">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20 pb-12 data-grid min-h-screen">
+        <div class="max-w-5xl mx-auto px-6 py-8">
+            <!-- Security Status Header -->
+            <div class="mb-8 flex items-center justify-between animate-fade-in">
+                <div>
+                    <p class="text-xs font-mono text-emerald-400 mb-1">SYSTEM STATUS</p>
+                    <h1 class="text-2xl font-semibold text-white">Dashboard</h1>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-mono">
+                    <div class="flex items-center gap-2 text-slate-400">
+                        <span>LAST CHECK:</span>
+                        <span class="text-slate-200">4H 22M AGO</span>
+                    </div>
+                    <div class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                        ACTIVE
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="grid grid-cols-12 gap-6">
+                <!-- Check-in Panel -->
+                <div class="col-span-12 lg:col-span-7 animate-fade-in" style="animation-delay: 0.1s">
+                    <div class="security-card rounded-2xl p-8 h-full">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h2 class="text-lg font-semibold text-white mb-1">Wellness Check-In</h2>
+                                <p class="text-sm text-slate-400">Confirm your status to keep your vault secure</p>
+                            </div>
+                            <div class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+                                <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Big Check-in Button -->
+                        <div class="flex flex-col items-center py-8">
+                            <button onclick="handleCheckIn()" id="checkInBtn" class="group relative mb-6">
+                                <div class="absolute inset-0 rounded-full bg-emerald-500/20 blur-xl group-hover:bg-emerald-500/30 transition-all"></div>
+                                <div class="relative w-40 h-40 rounded-full vault-locked flex items-center justify-center transition-all duration-300 group-hover:scale-[1.02] group-active:scale-[0.98]">
+                                    <div class="text-center">
+                                        <svg class="w-8 h-8 text-emerald-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                        <span class="text-emerald-50 font-medium">I AM OKAY</span>
+                                    </div>
+                                </div>
+                            </button>
+                            
+                            <p class="text-sm text-slate-400 text-center mb-4">Next check-in required in:</p>
+                            <div class="flex items-center gap-2 font-mono text-2xl">
+                                <span class="text-white">19</span><span class="text-slate-500">:</span>
+                                <span class="text-white">42</span><span class="text-slate-500">:</span>
+                                <span class="text-white">18</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mt-6">
+                            <div class="flex items-center justify-between text-xs mb-2">
+                                <span class="text-slate-400">Check-in Window</span>
+                                <span class="text-emerald-400">75% Remaining</span>
+                            </div>
+                            <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full w-3/4 bg-gradient-to-r from-emerald-600 to-emerald-400 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side Panel -->
+                <div class="col-span-12 lg:col-span-5 space-y-6">
+                    <!-- Vault Status -->
+                    <div class="security-card rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.15s">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="font-medium text-white">Legacy Vault</h3>
+                            <div class="px-2 py-1 rounded bg-slate-800 text-xs font-mono text-slate-400">LOCKED</div>
+                        </div>
+                        <div class="vault-door rounded-xl p-6 text-center">
+                            <svg class="w-12 h-12 text-slate-600 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <p class="text-slate-400 text-sm mb-2">Auto-unlock in</p>
+                            <p class="text-xl font-mono text-slate-300">6D 19H 42M</p>
+                            <p class="text-xs text-slate-500 mt-2">If no check-in detected</p>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="security-card rounded-2xl p-6 animate-fade-in" style="animation-delay: 0.2s">
+                        <h3 class="font-medium text-white mb-4">Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-emerald-500/10 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm text-slate-300">Total Check-ins</span>
+                                </div>
+                                <span class="font-mono text-emerald-400">47</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm text-slate-300">Beneficiaries</span>
+                                </div>
+                                <span class="font-mono text-slate-200">2</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 rounded bg-slate-800 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="text-sm text-slate-300">Vault Items</span>
+                                </div>
+                                <span class="font-mono text-slate-200">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="mt-6 grid grid-cols-3 gap-4 animate-fade-in" style="animation-delay: 0.25s">
+                <button class="security-card rounded-xl p-4 text-left hover:bg-slate-800/50 transition-colors group">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-3 group-hover:bg-emerald-500/20 transition-colors">
+                        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path>
+                        </svg>
+                    </div>
+                    <p class="font-medium text-white text-sm">Add Beneficiary</p>
+                    <p class="text-xs text-slate-500 mt-1">Grant access to trusted contacts</p>
+                </button>
+                <button class="security-card rounded-xl p-4 text-left hover:bg-slate-800/50 transition-colors group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center mb-3 group-hover:bg-slate-700 transition-colors">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                    </div>
+                    <p class="font-medium text-white text-sm">Final Instructions</p>
+                    <p class="text-xs text-slate-500 mt-1">Update legacy documents</p>
+                </button>
+                <button class="security-card rounded-xl p-4 text-left hover:bg-slate-800/50 transition-colors group">
+                    <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center mb-3 group-hover:bg-slate-700 transition-colors">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                        </svg>
+                    </div>
+                    <p class="font-medium text-white text-sm">Digital Keys</p>
+                    <p class="text-xs text-slate-500 mt-1">Manage secure credentials</p>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 security-card px-5 py-3 rounded-lg border-l-4 border-emerald-500 opacity-0 pointer-events-none transition-all duration-300 transform translate-y-2">
+        <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <div>
+                <p class="text-sm font-medium text-white">Check-in Verified</p>
+                <p class="text-xs text-slate-400">Security window extended 24 hours</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleCheckIn() {
+            const btn = document.getElementById('checkInBtn');
+            const toast = document.getElementById('toast');
+            
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 150);
+            
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
